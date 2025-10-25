@@ -1,0 +1,16 @@
+all:  testpolygone
+
+testpolygone: testpolygone.o polygone.o svg.o
+	gcc -W -Wall -g testpolygone.o polygone.o svg.o -o testpolygone
+	echo "fini"
+
+testpolygone.o: svg.h polygone.h testpolygone.c
+	gcc -W -Wall -g -c testpolygone.c 
+	echo "fin1"
+
+polygone.o: svg.h polygone.h polygone.c
+	gcc -W -Wall -g -c polygone.c 
+	echo "fin2"
+
+svg.o: svg.h svg.c
+	gcc -W -Wall -g -c svg.c 

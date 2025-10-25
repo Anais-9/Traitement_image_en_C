@@ -1,0 +1,28 @@
+
+all: contex
+
+contex: contex.o contour.o image.o matrice.o polygone.o svg.o
+	gcc -W -Wall -g contex.o contour.o image.o matrice.o polygone.o svg.o -o contex -lm
+	echo "fini"
+
+contex.o: contour.h svg.h polygone.h image.h contex.c 
+	gcc -W -Wall -g -c contex.c 
+	echo "fin"
+
+contour.o: polygone.h image.h contour.h matrice.h contour.c
+	gcc -W -Wall -g -c contour.c 
+	echo "fin2"
+
+matrice.o: matrice.h matrice.c
+	gcc -W -Wall -g -c matrice.c
+
+image.o: image.h matrice.h image.c
+	gcc -W -Wall -g -c image.c -lm
+	echo "fin"
+
+polygone.o: svg.h polygone.h polygone.c
+	gcc -W -Wall -g -c polygone.c 
+	echo "fin2"
+
+svg.o: svg.h svg.c
+	gcc -W -Wall -g -c svg.c 

@@ -1,0 +1,24 @@
+all: regex
+
+
+regex: regex.o region.o image.o matrice.o 
+	gcc -W -Wall -g regex.o region.o image.o matrice.o  -o regex -lm
+	echo "fini"
+
+regex.o: region.h matrice.h image.h regex.c 
+	gcc -W -Wall -g -c regex.c 
+	echo "fin_2S"
+
+region.o:  image.h matrice.h region.h region.c
+	gcc -W -Wall -g -c region.c 
+	echo "fin2"
+
+matrice.o: matrice.h matrice.c
+	gcc -W -Wall -g -c matrice.c
+
+image.o: image.h matrice.h image.c
+	gcc -W -Wall -g -c image.c 
+	echo "fin"
+
+svg.o: svg.h svg.c
+	gcc -W -Wall -g -c svg.c 
